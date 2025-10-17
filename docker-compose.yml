@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: laundryme-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: laundryme
+      POSTGRES_USER: membathisi
+      POSTGRES_PASSWORD: membathisi123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+
+volumes:
+  postgres_data:
